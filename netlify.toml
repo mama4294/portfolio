@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "dist"
 
+# TypeScript 7's tsc and Vite 8 both need a recent Node; match local development.
+[build.environment]
+  NODE_VERSION = "22"
+
 [[headers]]
   for = "/assets/*"
   [headers.values]
