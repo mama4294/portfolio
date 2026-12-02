@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router";
-import { CATEGORIES, projects, type CategoryId, type Project } from "../data/projects";
+import { CATEGORIES, formatStarted, projects, type CategoryId, type Project } from "../data/projects";
 
 const STORAGE_KEY = "project-category";
 
@@ -113,7 +113,15 @@ function ProjectCard({ project, tall, eager }: ProjectCardProps) {
           className="size-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
-      <h3 className="wdth-wide mt-4 text-lg leading-snug font-bold group-hover:text-signal">{project.title}</h3>
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-3">
+        <h3 className="wdth-wide text-lg leading-snug font-bold group-hover:text-signal">{project.title}</h3>
+        {project.started && (
+          <p className="text-sm text-steel tabular-nums">
+            <span className="sr-only">Started </span>
+            {formatStarted(project.started)}
+          </p>
+        )}
+      </div>
       <p className="mt-1 leading-relaxed text-steel">{project.summary}</p>
     </Link>
   );

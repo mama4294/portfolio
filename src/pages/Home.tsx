@@ -23,7 +23,7 @@ function Skills() {
         <h2 id="skills-title" className="wdth-expanded text-4xl font-extrabold tracking-tight sm:text-5xl">
           Skills
         </h2>
-        <div className="mt-12 grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {skills.map(({ group, items }) => (
             <div key={group}>
               <h3 className="wdth-wide border-b-2 border-ink pb-3 text-lg font-bold">{group}</h3>

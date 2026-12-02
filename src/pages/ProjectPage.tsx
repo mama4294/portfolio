@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from "react-router";
-import { CATEGORIES, projects } from "../data/projects";
+import { CATEGORIES, formatStarted, projects } from "../data/projects";
 import { Gallery } from "../components/Gallery";
 import { ChevronIcon, ExternalIcon, GitHubIcon } from "../components/Icons";
 import { NotFound } from "./NotFound";
@@ -34,7 +34,10 @@ export function ProjectPage({ legacy = false }: { legacy?: boolean }) {
       </Link>
 
       <header className="mt-8 max-w-[48rem]">
-        <p className="text-steel">{category?.label}</p>
+        <p className="text-steel">
+          {category?.label}
+          {project.started && <>, started {formatStarted(project.started, "long")}</>}
+        </p>
         <h1 className="wdth-expanded mt-2 text-[clamp(2.25rem,6vw,4rem)] leading-[0.98] font-extrabold tracking-[-0.03em]">
           {project.title}
         </h1>
